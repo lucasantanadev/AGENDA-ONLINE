@@ -1,0 +1,143 @@
+/* =============================================
+   TaskMaster – Estilos
+   ============================================= */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f2f5;
+  color: #222;
+  min-height: 100vh;
+}
+
+/* ---- Header ---- */
+header {
+  background-color: #2c3e50;
+  color: #fff;
+  padding: 20px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header h1 { font-size: 1.6rem; letter-spacing: 1px; }
+#resumo { font-size: 0.9rem; opacity: 0.8; }
+
+/* ---- Main ---- */
+main {
+  max-width: 780px;
+  margin: 28px auto;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ---- Seções ---- */
+section {
+  background: #fff;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+h2 { font-size: 1.1rem; margin-bottom: 16px; color: #2c3e50; }
+
+/* ---- Formulário ---- */
+.form-grupo { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+.form-grupo label { font-size: 0.85rem; font-weight: 600; color: #555; }
+.form-grupo input,
+.form-grupo textarea,
+.form-grupo select {
+  padding: 9px 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+.form-grupo input:focus,
+.form-grupo textarea:focus,
+.form-grupo select:focus { outline: none; border-color: #2c3e50; }
+.form-grupo textarea { resize: vertical; min-height: 70px; }
+.form-linha { display: flex; gap: 16px; }
+.form-linha .form-grupo { flex: 1; }
+.form-botoes { display: flex; gap: 10px; margin-top: 4px; }
+
+/* ---- Botões ---- */
+button {
+  padding: 9px 20px;
+  border: none;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+#btn-salvar { background-color: #2c3e50; color: #fff; }
+#btn-salvar:hover { background-color: #1a252f; }
+button.secundario { background-color: #e0e0e0; color: #333; }
+button.secundario:hover { background-color: #c8c8c8; }
+
+/* ---- Controles ---- */
+#secao-controles { display: flex; flex-direction: column; gap: 12px; padding: 16px 24px; }
+#pesquisa {
+  width: 100%;
+  padding: 9px 14px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 0.95rem;
+}
+#pesquisa:focus { outline: none; border-color: #2c3e50; }
+#botoes-filtro { display: flex; gap: 8px; flex-wrap: wrap; }
+.filtro { background-color: #e8e8e8; color: #444; padding: 6px 16px; font-weight: 500; font-size: 0.85rem; }
+.filtro.ativo { background-color: #2c3e50; color: #fff; }
+.filtro:hover:not(.ativo) { background-color: #d0d0d0; }
+
+/* ---- Lista ---- */
+#secao-lista { padding: 0; background: transparent; box-shadow: none; }
+
+.tarefa-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  border-left: 5px solid #ccc;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tarefa-card.alta   { border-left-color: #e74c3c; }
+.tarefa-card.media  { border-left-color: #f39c12; }
+.tarefa-card.baixa  { border-left-color: #27ae60; }
+.tarefa-card.concluida { opacity: 0.55; border-left-color: #aaa; }
+.tarefa-card.vencida:not(.concluida) { border-left-color: #c0392b; background-color: #fff8f8; }
+
+.tarefa-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.tarefa-titulo { font-size: 1rem; font-weight: 700; color: #222; flex: 1; }
+.tarefa-card.concluida .tarefa-titulo { text-decoration: line-through; color: #888; }
+
+.tarefa-acoes { display: flex; gap: 6px; flex-shrink: 0; }
+.tarefa-acoes button { padding: 5px 11px; font-size: 0.8rem; font-weight: 500; border-radius: 4px; }
+
+.btn-concluir { background-color: #27ae60; color: #fff; }
+.btn-concluir:hover { background-color: #1e8449; }
+.btn-reabrir { background-color: #7f8c8d; color: #fff; }
+.btn-reabrir:hover { background-color: #5d6d7e; }
+.btn-editar { background-color: #2980b9; color: #fff; }
+.btn-editar:hover { background-color: #1a6a99; }
+.btn-excluir { background-color: #e74c3c; color: #fff; }
+.btn-excluir:hover { background-color: #c0392b; }
+
+.tarefa-descricao { font-size: 0.88rem; color: #555; }
+.tarefa-meta { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.8rem; color: #666; margin-top: 2px; }
+
+.tag-prioridade { font-weight: 700; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; }
+.tag-prioridade.alta  { background: #fdecea; color: #c0392b; }
+.tag-prioridade.media { background: #fef9e7; color: #b7770d; }
+.tag-prioridade.baixa { background: #eafaf1; color: #1e8449; }
+
+.prazo-vencido { color: #e74c3c; font-weight: 600; }
+
+.oculto { display: none !important; }
+#msg-vazia { text-align: center; color: #999; font-size: 0.95rem; padding: 30px 0; }

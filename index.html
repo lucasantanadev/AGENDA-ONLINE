@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AGENDA ONLINE – Organizador de Tarefas</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>AGENDA ONLINE</h1>
+    <p id="resumo">0 tarefa(s) · 0 pendente(s) · 0 concluída(s)</p>
+  </header>
+
+  <main>
+    <section id="secao-formulario">
+      <h2 id="titulo-form">Nova Tarefa</h2>
+
+      <div class="form-grupo">
+        <label for="titulo">Título *</label>
+        <input type="text" id="titulo" placeholder="Ex: Estudar para a prova" />
+      </div>
+
+      <div class="form-grupo">
+        <label for="descricao">Descrição</label>
+        <textarea id="descricao" placeholder="Detalhes opcionais..."></textarea>
+      </div>
+
+      <div class="form-linha">
+        <div class="form-grupo">
+          <label for="prazo">Data e Horário de Vencimento</label>
+          <input type="datetime-local" id="prazo" />
+        </div>
+        <div class="form-grupo">
+          <label for="prioridade">Prioridade</label>
+          <select id="prioridade">
+            <option value="baixa">🟢 Baixa</option>
+            <option value="media" selected>🟡 Média</option>
+            <option value="alta">🔴 Alta</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-botoes">
+        <button id="btn-salvar">Salvar Tarefa</button>
+        <button id="btn-cancelar" class="secundario oculto">Cancelar</button>
+      </div>
+    </section>
+
+    <section id="secao-controles">
+      <input type="text" id="pesquisa" placeholder="🔍 Pesquisar tarefas..." />
+      <div id="botoes-filtro">
+        <button class="filtro ativo" data-filtro="todas">Todas</button>
+        <button class="filtro" data-filtro="pendentes">Pendentes</button>
+        <button class="filtro" data-filtro="concluidas">Concluídas</button>
+        <button class="filtro" data-filtro="vencidas">Vencidas</button>
+      </div>
+    </section>
+
+    <section id="secao-lista">
+      <div id="lista-tarefas"></div>
+      <p id="msg-vazia">Nenhuma tarefa ainda. Adicione uma acima!</p>
+    </section>
+  </main>
+
+  <script src="./js/script.js"></script>
+</body>
+</html>
